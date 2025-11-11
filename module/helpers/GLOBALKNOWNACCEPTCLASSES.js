@@ -1,5 +1,5 @@
 "use strict";
 const GLOBALKNOWNACCEPTCLASSES = [
-    'css-aovwtd' // nytimes.com
+  "css-aovwtd", // nytimes.com
 ];
 exports.GLOBALKNOWNACCEPTCLASSES = GLOBALKNOWNACCEPTCLASSES;

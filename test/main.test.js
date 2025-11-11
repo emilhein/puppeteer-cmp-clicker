@@ -1,49 +1,46 @@
 "use strict";
-const chromium = require('chrome-aws-lambda');
+const chromium = require("chrome-aws-lambda");
 
 const assert = require("assert");
 const { clickCmp } = require("./../module/puppeteer-cmp-clicker");
 
+describe("The module test suite", () => {
+  it("A Happy path for the clickCmp function", async () => {
 
-describe("The module test suite", function() {
-    it("A Happy path for the clickCmp function", async () => {
+    let browser = null;
 
-        let browser = null;
+    try {
+      browser = await chromium.puppeteer.launch({
+        args: chromium.args,
+        defaultViewport: chromium.defaultViewport,
+        executablePath: await chromium.executablePath,
+        headless: true, // chromium.headless,
+        ignoreHTTPSErrors: true,
+      });
 
-        try {
-            browser = await chromium.puppeteer.launch({
-                args: chromium.args,
-                defaultViewport: chromium.defaultViewport,
-                executablePath: await chromium.executablePath,
-                headless: true, // chromium.headless,
-                ignoreHTTPSErrors: true,
-            });
+      const page = await browser.newPage();
 
-            let page = await browser.newPage();
+      await page.goto("https://nytimes.com", { waitUntil: "networkidle0" });
 
-            await page.goto('https://nytimes.com', { waitUntil: 'networkidle0' });
+      const res = await clickCmp({ page });
 
-            let res = await clickCmp({ page })
+      assert.deepEqual(res[0], "KNOWN CLASS");
+      return;
+    } catch (error) {
+      await browser.close();
 
-            assert.deepEqual(res[0], 'KNOWN CLASS');
-            return
-        } catch (error) {
-            await browser.close();
+      console.log(`Overall test error: ${error}`);
+    } finally {
+      if (browser !== null) {
+        await browser.close();
+      }
+      return;
+    }
 
-            console.log(`Overall test error: ${error}`);
-        } finally {
-            if (browser !== null) {
-                await browser.close();
-            }
-            return
-        }
+  });
 
+  // it("A UNHAPPY path for the clickCmp function", async () => {
 
-    });
-
-    // it("A UNHAPPY path for the clickCmp function", async () => {
-
-    // });
-
+  // });
 
 });
