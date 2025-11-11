@@ -1,9 +1,8 @@
-"use strict";
 const { KNOWNCMPS } = require("../helpers/KNOWNCMPS");
 
 const cookieInformationSolution = async (page) => {
   try {
-    return page.evaluate((KNOWNCMPS) => {
+    return await page.evaluate(() => {
       if (window.CookieInformation && window.CookieInformation.submitAllCategories) {
         window.CookieInformation.submitAllCategories();
         return KNOWNCMPS.cookieInformation;

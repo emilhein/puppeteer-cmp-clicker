@@ -1,4 +1,3 @@
-"use strict";
 const xPathSelector = async (page, xpath) => {
   let found = false;
   const elements = await page.$x(xpath);

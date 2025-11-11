@@ -1,4 +1,3 @@
-"use strict";
 const CLICKTEXTS = [
   "Tillad Alle",
   "ok",

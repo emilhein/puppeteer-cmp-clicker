@@ -1,4 +1,3 @@
-"use strict";
 const { KNOWNCMPS } = require("../helpers/KNOWNCMPS");
 const { xPathSelector } = require("../helpers/utils");
 
@@ -8,6 +7,7 @@ const quantCastSolution = async (page) => {
     const found = await xPathSelector(page, selector);
     return found ? KNOWNCMPS.quantcast : false;
   } catch (error) {
+    // eslint-disable-next-line no-console
     console.log(KNOWNCMPS.quantcast, error);
     return false;
   }

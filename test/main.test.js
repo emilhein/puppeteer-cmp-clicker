@@ -28,13 +28,12 @@ describe("The module test suite", () => {
       return;
     } catch (error) {
       await browser.close();
-
+      // eslint-disable-next-line no-console
       console.log(`Overall test error: ${error}`);
     } finally {
       if (browser !== null) {
         await browser.close();
       }
-      return;
     }
 
   });

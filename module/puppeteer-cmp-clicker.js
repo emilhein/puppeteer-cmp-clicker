@@ -1,5 +1,3 @@
-"use strict";
-
 const { GLOBALKNOWNACCEPTCLASSES } = require("./helpers/GLOBALKNOWNACCEPTCLASSES");
 const { KNOWNCMPS } = require("./helpers/KNOWNCMPS");
 const { GLOBALKNOWNACCEPIDS } = require("./helpers/GLOBALKNOWNACCEPIDS");
@@ -29,6 +27,7 @@ const clickOnKnownIds = async ({ page, knownIds }) => {
     }, knownIds);
     return found ? KNOWNCMPS.knownID : false;
   } catch (error) {
+    // eslint-disable-next-line no-console
     console.log(KNOWNCMPS.knownID, error);
     return false;
   }
@@ -36,7 +35,7 @@ const clickOnKnownIds = async ({ page, knownIds }) => {
 const clickOnKnownClass = async ({ page, knownClasses }) => {
   try {
     let found = false;
-    found = await page.evaluate((knownClasses) => {
+    found = await page.evaluate(() => {
       let internalFound = false;
       knownClasses.forEach((className) => {
         const btn = document.getElementsByClassName(className)[0];
@@ -49,6 +48,7 @@ const clickOnKnownClass = async ({ page, knownClasses }) => {
     }, knownClasses);
     return found ? KNOWNCMPS.knownClass : false;
   } catch (error) {
+    // eslint-disable-next-line no-console
     console.log(KNOWNCMPS.knownClass, error);
     return false;
   }
@@ -57,7 +57,6 @@ const clickCmp = async ({
   page,
   customKnownIds = [],
   customKnownClasses = [],
-  waitForCMP = 1000,
 }) => {
   const allKnownClasses = [ ...GLOBALKNOWNACCEPTCLASSES, ...customKnownClasses ];
   const allKnownIds = [ ...GLOBALKNOWNACCEPIDS, ...customKnownIds ];

@@ -51,13 +51,14 @@ export default [
   },
   {
     files: [
-      "maisha/assets/scripts/**/*.js",
-      "packages/components/**/*.mjs",
-      "packages/scripts/*/**/*.js",
-      "solveig/assets/scripts/**/*.js",
+      "./**/*.js",
     ],
     languageOptions: {
-      globals: globals.browser,
+      globals: {
+        ...globals.browser,
+        window: "readonly",
+        document: "readonly",
+      },
       sourceType: "module",
     },
   },
