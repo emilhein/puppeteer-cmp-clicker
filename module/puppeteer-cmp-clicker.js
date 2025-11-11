@@ -14,63 +14,63 @@ const { quantCastSolution } = require("./CMPS.js/quantCastSolution");
 //     'data-testid' // nytimes.com
 // ]
 const clickOnKnownIds = async ({ page, knownIds }) => {
-    try {
-        let found = false
-        found = await page.evaluate((IDLIST) => {
-            let internalFound = false
-            IDLIST.forEach(className => {
-                let btn = document.getElementById(className)
-                if (btn) {
-                    btn.click();
-                    internalFound = true
-                }
-            })
-            return internalFound
-        }, knownIds);
-        return found ? KNOWNCMPS.knownID : false
-    } catch (error) {
-        console.log(KNOWNCMPS.knownID, error);
-        return false
-    }
-}
+  try {
+    let found = false;
+    found = await page.evaluate((IDLIST) => {
+      let internalFound = false;
+      IDLIST.forEach((className) => {
+        const btn = document.getElementById(className);
+        if (btn) {
+          btn.click();
+          internalFound = true;
+        }
+      });
+      return internalFound;
+    }, knownIds);
+    return found ? KNOWNCMPS.knownID : false;
+  } catch (error) {
+    console.log(KNOWNCMPS.knownID, error);
+    return false;
+  }
+};
 const clickOnKnownClass = async ({ page, knownClasses }) => {
-    try {
-        let found = false
-        found = await page.evaluate((knownClasses) => {
-            let internalFound = false
-            knownClasses.forEach(className => {
-                let btn = document.getElementsByClassName(className)[0]
-                if (btn) {
-                    btn.click();
-                    internalFound = true
-                }
-            })
-            return internalFound
-        }, knownClasses);
-        return found ? KNOWNCMPS.knownClass : false
-    } catch (error) {
-        console.log(KNOWNCMPS.knownClass, error);
-        return false
-    }
-}
-let clickCmp = async ({
-    page,
-    customKnownIds = [],
-    customKnownClasses = [],
-    waitForCMP = 1000
+  try {
+    let found = false;
+    found = await page.evaluate((knownClasses) => {
+      let internalFound = false;
+      knownClasses.forEach((className) => {
+        const btn = document.getElementsByClassName(className)[0];
+        if (btn) {
+          btn.click();
+          internalFound = true;
+        }
+      });
+      return internalFound;
+    }, knownClasses);
+    return found ? KNOWNCMPS.knownClass : false;
+  } catch (error) {
+    console.log(KNOWNCMPS.knownClass, error);
+    return false;
+  }
+};
+const clickCmp = async ({
+  page,
+  customKnownIds = [],
+  customKnownClasses = [],
+  waitForCMP = 1000,
 }) => {
-    let allKnownClasses = [...GLOBALKNOWNACCEPTCLASSES, ...customKnownClasses]
-    let allKnownIds = [...GLOBALKNOWNACCEPIDS, ...customKnownIds]
-    let foundCMP = await Promise.all([
-        cookiebotSolution(page),
-        sourcepointSolution(page),
-        cookieInformationSolution(page),
-        quantCastSolution(page),
-        clickOnKnownIds({ page, knownIds: allKnownIds }),
-        clickOnKnownClass({ page, knownClasses: allKnownClasses }),
-        onetrustSolution(page),
-        fundingChoiceSolution(page),
-    ])
-    return foundCMP.filter(e => Boolean(e))
-}
-module.exports = { clickCmp }
+  const allKnownClasses = [ ...GLOBALKNOWNACCEPTCLASSES, ...customKnownClasses ];
+  const allKnownIds = [ ...GLOBALKNOWNACCEPIDS, ...customKnownIds ];
+  const foundCMP = await Promise.all([
+    cookiebotSolution(page),
+    sourcepointSolution(page),
+    cookieInformationSolution(page),
+    quantCastSolution(page),
+    clickOnKnownIds({ page, knownIds: allKnownIds }),
+    clickOnKnownClass({ page, knownClasses: allKnownClasses }),
+    onetrustSolution(page),
+    fundingChoiceSolution(page),
+  ]);
+  return foundCMP.filter((e) => Boolean(e));
+};
+module.exports = { clickCmp };

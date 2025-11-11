@@ -34,5 +34,9 @@
     "homepage": "https://github.com/emilhein/puppeteer-cmp-clicker#readme",
     "publishConfig": {
         "access": "public"
+    },
+    "dependencies": {
+        "@bonniernews/eslint-config": "^2.0.2",
+        "eslint": "^9.36.0"
     }
 }
