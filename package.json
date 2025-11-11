@@ -13,7 +13,7 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/emilhein/puppeteer-cmp-clicker.git"
+        "url": "git+https://github.com/bonniernews/puppeteer-cmp-clicker.git"
     },
     "keywords": [
         "puppeteer",
@@ -24,12 +24,12 @@
         "nodejs",
         "js"
     ],
-    "author": "Emil Hein",
+    "author": "Bonnier News Tech",
     "license": "ISC",
     "bugs": {
-        "url": "https://github.com/emilhein/puppeteer-cmp-clicker/issues"
+        "url": "https://github.com/bonniernews/puppeteer-cmp-clicker/issues"
     },
-    "homepage": "https://github.com/emilhein/puppeteer-cmp-clicker#readme",
+    "homepage": "https://github.com/bonniernews/puppeteer-cmp-clicker#readme",
     "publishConfig": {
         "access": "public"
     },

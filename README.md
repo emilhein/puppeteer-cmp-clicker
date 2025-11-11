@@ -1,5 +1,9 @@
 [![Build Status](https://app.travis-ci.com/emilhein/puppeteer-cmp-clicker.svg?branch=main)](https://app.travis-ci.com/emilhein/puppeteer-cmp-clicker)
 
+## Credit
+
+Forked by Bonnier News, created by Emil Hein
+
 ## What do i do
 
 For now i only have one function
