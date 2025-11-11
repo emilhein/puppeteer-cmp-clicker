@@ -1,4 +1,3 @@
-"use strict";
 const { KNOWNCMPS } = require("../helpers/KNOWNCMPS");
 const { xPathSelector } = require("../helpers/utils");
 

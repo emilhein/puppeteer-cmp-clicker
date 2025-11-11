@@ -1,4 +1,3 @@
-"use strict";
 const { KNOWNCMPS } = require("../helpers/KNOWNCMPS");
 const { xPathSelector } = require("../helpers/utils");
 
@@ -6,8 +5,7 @@ const cookiebotSolution = async (page) => {
   try {
     let found = false;
     const overallSelector = "CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll";
-    found = await page.evaluate(() => {
-      const overallSelector = "CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll";
+    found = await page.evaluate((document) => {
       const btn = document.querySelectorAll(`#${overallSelector}`)[0];
       if (btn) {
         btn.click();
@@ -21,6 +19,7 @@ const cookiebotSolution = async (page) => {
     }
     return found ? KNOWNCMPS.cookiebot : false;
   } catch (error) {
+    // eslint-disable-next-line no-console
     console.log(KNOWNCMPS.cookiebot, error);
     return false;
   }

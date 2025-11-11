@@ -1,10 +1,9 @@
-"use strict";
 const { KNOWNCMPS } = require("../helpers/KNOWNCMPS");
 
 const fundingChoiceSolution = async (page) => {
   try {
     let found = false;
-    found = await page.evaluate(() => {
+    found = await page.evaluate((document) => {
       const btn = document.querySelectorAll(".fc-cta-consent")[0];
       if (btn) {
         btn.click();
@@ -14,6 +13,7 @@ const fundingChoiceSolution = async (page) => {
     });
     return found ? KNOWNCMPS.fundingChoice : false;
   } catch (error) {
+    // eslint-disable-next-line no-console
     console.log(KNOWNCMPS.fundingChoice, error);
     return false;
   }
