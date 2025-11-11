@@ -1,7 +1,7 @@
 "use strict";
 const xPathSelector = async (page, xpath) => {
   let found = false;
-  const elements = await page.$x(xpath);
+  const elements = await page.$$(xpath);
   if (!elements) {
     return false;
   }
@@ -16,7 +16,7 @@ const xPathSelector = async (page, xpath) => {
   return found;
 };
 const clickPromise = async (frame, exp) => {
-  const [ button ] = await frame.$x(exp);
+  const [ button ] = await frame.$$(exp);
   if (button) {
     await button.click();
     return true;
