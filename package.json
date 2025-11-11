@@ -4,8 +4,7 @@
     "description": "Helper function for general popup click of CMP's",
     "main": "index.js",
     "scripts": {
-        "test": "mocha --timeout 15000",
-        "internal-registry-auth": "npm install -g google-artifactregistry-auth && npx google-artifactregistry-auth"
+        "test": "mocha --timeout 15000"
     },
     "devDependencies": {
         "chrome-aws-lambda": "^10.1.0",
