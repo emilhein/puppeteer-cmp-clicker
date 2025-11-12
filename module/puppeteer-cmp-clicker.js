@@ -32,12 +32,13 @@ const clickOnKnownIds = async ({ page, knownIds }) => {
     return false;
   }
 };
+
 const clickOnKnownClass = async ({ page, knownClasses }) => {
   try {
     let found = false;
-    found = await page.evaluate(() => {
+    found = await page.evaluate((kc) => {
       let internalFound = false;
-      knownClasses.forEach((className) => {
+      kc.forEach((className) => {
         const btn = document.getElementsByClassName(className)[0];
         if (btn) {
           btn.click();

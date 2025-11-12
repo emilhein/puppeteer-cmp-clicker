@@ -4,9 +4,8 @@ const { xPathSelector } = require("../helpers/utils");
 const cookiebotSolution = async (page) => {
   try {
     let found = false;
-    const overallSelector = "CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll";
     found = await page.evaluate(() => {
-      const btn = document.querySelectorAll(`#${overallSelector}`)[0];
+      const btn = document.querySelector("#CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll");
       if (btn) {
         btn.click();
         return true;
@@ -14,7 +13,7 @@ const cookiebotSolution = async (page) => {
       return false;
     });
     if (!found) {
-      const selector = `//*[@id="${overallSelector}"]`;
+      const selector = '//*[@id="CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll"]';
       found = await xPathSelector(page, selector);
     }
     return found ? KNOWNCMPS.cookiebot : false;
