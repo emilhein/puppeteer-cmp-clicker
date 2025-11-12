@@ -1,6 +1,6 @@
 {
     "name": "@bonniernews/puppeteer-cmp-clicker",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "description": "Helper function for general popup click of CMP's",
     "main": "index.js",
     "scripts": {
