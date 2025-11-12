@@ -5,7 +5,7 @@ const cookiebotSolution = async (page) => {
   try {
     let found = false;
     const overallSelector = "CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll";
-    found = await page.evaluate((document) => {
+    found = await page.evaluate(() => {
       const btn = document.querySelectorAll(`#${overallSelector}`)[0];
       if (btn) {
         btn.click();
