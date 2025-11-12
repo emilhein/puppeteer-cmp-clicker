@@ -3,7 +3,7 @@ const { KNOWNCMPS } = require("../helpers/KNOWNCMPS");
 const fundingChoiceSolution = async (page) => {
   try {
     let found = false;
-    found = await page.evaluate((document) => {
+    found = await page.evaluate(() => {
       const btn = document.querySelectorAll(".fc-cta-consent")[0];
       if (btn) {
         btn.click();
